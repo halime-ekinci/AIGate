@@ -1,0 +1,348 @@
+{
+  "info": {
+    "name": "AIGate Enterprise LLM Gateway & Governance API",
+    "description": "Faz 1 cekirdek ag gecidi (Fail-Closed PII, Reserve/Settle/Refund butce kontrolu, en fazla 3 denemelik retry, standart hata zarflari: req-20261210-001..005) ve Faz 2 (40/60 yonetisim, 'Ne Olur?' politika etki simulasyonu, proaktif tavsiye motoru) uctan uca dogrulama koleksiyonu.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.aigate.internal/v1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Faz 1 - 01 Gateway Completions Success (200 - req-20261210-001)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK donmeli', function () { pm.response.to.have.status(200); });",
+              "var jsonData = pm.response.json();",
+              "pm.test('request_id ve success durumu dogrulanmali', function () {",
+              "  pm.expect(jsonData.request_id).to.eql('req-20261210-001');",
+              "  pm.expect(jsonData.status).to.eql('success');",
+              "  pm.expect(jsonData.pii_masked).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"request_id\": \"req-20261210-001\",\n  \"department_id\": \"DEPT-IK-01\",\n  \"user_id\": \"USR-1042\",\n  \"use_case\": \"document_summary\",\n  \"prompt\": \"Musteri Ahmet Yilmaz (Tel: 0555 123 45 67) ile yapilan gorusme notunu ozetle.\",\n  \"max_tokens\": 500\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gateway/completions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gateway",
+            "completions"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Faz 1 - 02 Insufficient Budget (402 - req-20261210-002)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 402 donmeli', function () { pm.response.to.have.status(402); });",
+              "var jsonData = pm.response.json();",
+              "pm.test('INSUFFICIENT_BUDGET hata zarfi dogrulanmali', function () {",
+              "  pm.expect(jsonData.request_id).to.eql('req-20261210-002');",
+              "  pm.expect(jsonData.status).to.eql('error');",
+              "  pm.expect(jsonData.error.code).to.eql('INSUFFICIENT_BUDGET');",
+              "  pm.expect(jsonData.error.details.reservation_created).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"request_id\": \"req-20261210-002\",\n  \"department_id\": \"DEPT-IK-01\",\n  \"user_id\": \"USR-1042\",\n  \"use_case\": \"document_summary\",\n  \"prompt\": \"Kapsamli yillik insan kaynaklari degerlendirme raporunu ozetle.\",\n  \"max_tokens\": 4000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gateway/completions?mock_error=INSUFFICIENT_BUDGET",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gateway",
+            "completions"
+          ],
+          "query": [
+            {
+              "key": "mock_error",
+              "value": "INSUFFICIENT_BUDGET"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Faz 1 - 03 PII Masking Failed Fail-Closed (422 - req-20261210-003)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 422 donmeli', function () { pm.response.to.have.status(422); });",
+              "var jsonData = pm.response.json();",
+              "pm.test('PII_MASKING_FAILED fail-closed zarfi dogrulanmali', function () {",
+              "  pm.expect(jsonData.request_id).to.eql('req-20261210-003');",
+              "  pm.expect(jsonData.status).to.eql('error');",
+              "  pm.expect(jsonData.error.code).to.eql('PII_MASKING_FAILED');",
+              "  pm.expect(jsonData.error.details.external_provider_called).to.eql(false);",
+              "  pm.expect(jsonData.error.details.fail_closed).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"request_id\": \"req-20261210-003\",\n  \"department_id\": \"DEPT-IK-01\",\n  \"user_id\": \"USR-1042\",\n  \"use_case\": \"document_summary\",\n  \"prompt\": \"TC Kimlik 12345678901 ve telefon 0555 123 45 67 iceren personel kaydini ozetle.\",\n  \"max_tokens\": 500\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gateway/completions?mock_error=PII_MASKING_FAILED",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gateway",
+            "completions"
+          ],
+          "query": [
+            {
+              "key": "mock_error",
+              "value": "PII_MASKING_FAILED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Faz 1 - 04 Provider Unreachable 3 Retry (502 - req-20261210-004)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 502 donmeli', function () { pm.response.to.have.status(502); });",
+              "var jsonData = pm.response.json();",
+              "pm.test('PROVIDER_UNREACHABLE ve 3 retry sonrasi rezervasyon iadesi dogrulanmali', function () {",
+              "  pm.expect(jsonData.request_id).to.eql('req-20261210-004');",
+              "  pm.expect(jsonData.status).to.eql('error');",
+              "  pm.expect(jsonData.error.code).to.eql('PROVIDER_UNREACHABLE');",
+              "  pm.expect(jsonData.error.details.attempts_made).to.eql(3);",
+              "  pm.expect(jsonData.error.details.budget_reservation_released).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"request_id\": \"req-20261210-004\",\n  \"department_id\": \"DEPT-IK-01\",\n  \"user_id\": \"USR-1042\",\n  \"use_case\": \"document_summary\",\n  \"prompt\": \"Sozlesme maddelerini kisa maddeler halinde ozetle.\",\n  \"max_tokens\": 500\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gateway/completions?mock_error=PROVIDER_UNREACHABLE",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gateway",
+            "completions"
+          ],
+          "query": [
+            {
+              "key": "mock_error",
+              "value": "PROVIDER_UNREACHABLE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Faz 1 - 05 Provider Timeout 3 Retry (504 - req-20261210-005)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 504 donmeli', function () { pm.response.to.have.status(504); });",
+              "var jsonData = pm.response.json();",
+              "pm.test('PROVIDER_TIMEOUT ve 3 retry sonrasi rezervasyon iadesi dogrulanmali', function () {",
+              "  pm.expect(jsonData.request_id).to.eql('req-20261210-005');",
+              "  pm.expect(jsonData.status).to.eql('error');",
+              "  pm.expect(jsonData.error.code).to.eql('PROVIDER_TIMEOUT');",
+              "  pm.expect(jsonData.error.details.timeout_ms).to.eql(10000);",
+              "  pm.expect(jsonData.error.details.attempts_made).to.eql(3);",
+              "  pm.expect(jsonData.error.details.budget_reservation_released).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"request_id\": \"req-20261210-005\",\n  \"department_id\": \"DEPT-IK-01\",\n  \"user_id\": \"USR-1042\",\n  \"use_case\": \"document_summary\",\n  \"prompt\": \"Toplanti tutanagindaki karar maddelerini ozetle.\",\n  \"max_tokens\": 500\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gateway/completions?mock_error=PROVIDER_TIMEOUT",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gateway",
+            "completions"
+          ],
+          "query": [
+            {
+              "key": "mock_error",
+              "value": "PROVIDER_TIMEOUT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Faz 2 - 06 Policy What-If Impact Simulation (sim-20261210-001)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK donmeli', function () { pm.response.to.have.status(200); });",
+              "var jsonData = pm.response.json();",
+              "pm.test('40/60 cekirdek korumasi ve acik onay bayragi dogrulanmali', function () {",
+              "  pm.expect(jsonData.simulation_id).to.eql('sim-20261210-001');",
+              "  pm.expect(jsonData.impact_preview.hard_guardrails_intact).to.eql(true);",
+              "  pm.expect(jsonData.requires_explicit_confirmation).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"department_id\": \"DEPT-IK-01\",\n  \"role_actor\": \"FIN_MGR\",\n  \"target_use_case\": \"document_summary\",\n  \"target_model\": \"gpt-4o\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/policies/simulate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "policies",
+            "simulate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Faz 2 - 07 List Proactive Advisory Recommendations (adv-20261210-001)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK donmeli', function () { pm.response.to.have.status(200); });",
+              "var jsonData = pm.response.json();",
+              "pm.test('Tavsiye listesi donmeli ve status alani gecerli olmali', function () {",
+              "  pm.expect(jsonData).to.be.an('array');",
+              "  if (jsonData.length > 0) {",
+              "    pm.expect(['PENDING', 'APPLIED', 'DISMISSED']).to.include(jsonData[0].status);",
+              "    pm.expect(jsonData[0].projected_impact.hard_guardrails_affected).to.eql(false);",
+              "  }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/advisory/recommendations?department_id=DEPT-IK-01",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "advisory",
+            "recommendations"
+          ],
+          "query": [
+            {
+              "key": "department_id",
+              "value": "DEPT-IK-01"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

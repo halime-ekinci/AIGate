@@ -1,0 +1,68 @@
+<mxfile host="Electron">
+  <diagram name="Sayfa-1" id="B9TujNNBcr1ygTHHKcfO">
+    <mxGraphModel dx="1569" dy="1214" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#111827;" value="AIGate — Faz 1 &amp; Faz 2 İlişkisel Veritabanı Şeması (ER Diyagramı / SQL Server)" vertex="1">
+          <mxGeometry height="32" width="960" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_departments" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fillColor=#dbeafe;strokeColor=#2563eb;strokeWidth=2;fontFamily=Courier New;fontSize=12;fontColor=#1e3a8a;arcSize=18;" value="departments&#xa;----------------------------------------&#xa;PK department_id (VARCHAR)&#xa;department_name (VARCHAR)&#xa;monthly_budget_limit (DECIMAL)&#xa;available_budget (DECIMAL)&#xa;soft_alert_threshold_pct (INT)&#xa;created_at (DATETIME2)" vertex="1">
+          <mxGeometry height="220" width="380" x="30" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_policies" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fillColor=#f3e8ff;strokeColor=#9333ea;strokeWidth=2;fontFamily=Courier New;fontSize=12;fontColor=#4c1d95;arcSize=18;" value="policies (40/60 Hibrit Yönetişim)&#xa;----------------------------------------&#xa;PK policy_id (VARCHAR)&#xa;FK department_id (VARCHAR)&#xa;template_name (VARCHAR)&#xa;hard_guardrails_locked (BIT)&#xa;owner_role (VARCHAR: SEC_ADMIN / FIN_MGR)&#xa;active_version_id (VARCHAR)&#xa;updated_at (DATETIME2)" vertex="1">
+          <mxGeometry height="240" width="430" x="550" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_policy_versions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fillColor=#f3e8ff;strokeColor=#9333ea;strokeWidth=2;fontFamily=Courier New;fontSize=12;fontColor=#4c1d95;arcSize=18;" value="policy_versions (Simülasyon &amp; Onay)&#xa;----------------------------------------&#xa;PK policy_version_id (VARCHAR)&#xa;FK policy_id (VARCHAR)&#xa;target_use_case (VARCHAR)&#xa;routing_model (VARCHAR)&#xa;simulated_cost_delta_pct (DECIMAL)&#xa;approved_by_role (VARCHAR: SEC_ADMIN / FIN_MGR)&#xa;created_at (DATETIME2)" vertex="1">
+          <mxGeometry height="240" width="450" x="1110" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_budget_reservations" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=2;fontFamily=Courier New;fontSize=12;fontColor=#14532d;arcSize=18;" value="budget_reservations (Reserve / Settle / Release)&#xa;----------------------------------------&#xa;PK reservation_id (VARCHAR)&#xa;FK department_id (VARCHAR)&#xa;FK request_id (VARCHAR, UNIQUE)&#xa;reserved_amount (DECIMAL)&#xa;settled_amount (DECIMAL)&#xa;refunded_amount (DECIMAL)&#xa;status (VARCHAR: RESERVED/SETTLED/RELEASED)&#xa;updated_at (DATETIME2)" vertex="1">
+          <mxGeometry height="260" width="420" x="30" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_request_traces" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=2;fontFamily=Courier New;fontSize=12;fontColor=#78350f;arcSize=18;" value="request_traces (Ham Prompt Yok)&#xa;----------------------------------------&#xa;PK request_id (VARCHAR)&#xa;FK department_id (VARCHAR)&#xa;FK policy_version_id (VARCHAR, NULL)&#xa;user_id (VARCHAR)&#xa;use_case (VARCHAR)&#xa;provider_model (VARCHAR)&#xa;pii_masked (BIT)&#xa;prompt_tokens (INT)&#xa;completion_tokens (INT)&#xa;attempt_count (INT: 1..3)&#xa;status (VARCHAR: SUCCESS/ERROR)&#xa;error_code (VARCHAR)&#xa;latency_ms (INT)&#xa;created_at (DATETIME2)" vertex="1">
+          <mxGeometry height="360" width="440" x="550" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_advisory_recommendations" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fillColor=#e0e7ff;strokeColor=#4f46e5;strokeWidth=2;fontFamily=Courier New;fontSize=12;fontColor=#312e81;arcSize=18;" value="advisory_recommendations (Tavsiye Motoru)&#xa;----------------------------------------&#xa;PK recommendation_id (VARCHAR)&#xa;FK department_id (VARCHAR)&#xa;category (VARCHAR)&#xa;target_role (VARCHAR: SEC_ADMIN / FIN_MGR)&#xa;projected_savings_pct (DECIMAL)&#xa;status (VARCHAR: PENDING/APPLIED/DISMISSED)&#xa;created_at (DATETIME2)" vertex="1">
+          <mxGeometry height="250" width="450" x="1110" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_dept_pol" edge="1" parent="1" source="tbl_departments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="tbl_policies" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_pol_ver" edge="1" parent="1" source="tbl_policies" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="tbl_policy_versions" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_dept_res" edge="1" parent="1" source="tbl_departments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="tbl_budget_reservations" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_dept_trc" edge="1" parent="1" source="tbl_departments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="tbl_request_traces" value="1:N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="495" y="245" />
+              <mxPoint x="495" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_dept_adv" edge="1" parent="1" source="tbl_departments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="tbl_advisory_recommendations" value="1:N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="125" y="420" />
+              <mxPoint x="1335" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_ver_trc" edge="1" parent="1" source="tbl_policy_versions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" target="tbl_request_traces" value="1:N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1335" y="365" />
+              <mxPoint x="1045" y="365" />
+              <mxPoint x="1045" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_trc_res" edge="1" parent="1" source="tbl_request_traces" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="tbl_budget_reservations" value="1:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

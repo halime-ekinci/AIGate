@@ -1,0 +1,16 @@
+{
+  "recommendation_id": "adv-20261210-001",
+  "department_id": "DEPT-IK-01",
+  "category": "COST_AND_MODEL_OPTIMIZATION",
+  "target_role": "FIN_MGR",
+  "projected_savings_pct": 42.0,
+  "observation": "Son 30 günde document_summary kullanım senaryosunda ortalama prompt uzunluğu 420 token olup düşük karmaşıklıkta kalmıştır.",
+  "recommendation_summary": "Özetleme isteklerini gpt-4o yerine gpt-4o-mini modeline yönlendirerek kalite kaybı olmadan aylık maliyetinizi %42.0 azaltabilirsiniz.",
+  "projected_impact": {
+    "monthly_savings_pct": 42.0,
+    "latency_improvement_ms": 1150,
+    "hard_guardrails_affected": false
+  },
+  "one_click_action_available": true,
+  "status": "PENDING"
+}

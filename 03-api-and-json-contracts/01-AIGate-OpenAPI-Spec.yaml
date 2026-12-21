@@ -1,0 +1,426 @@
+openapi: 3.0.3
+info:
+  title: AIGate Enterprise LLM Gateway & Governance API
+  version: 2.0.0
+  description: >
+    AIGate — Kurumsal Coklu LLM Akilli Yonlendirme, Butce ve Guvenlik Ag Gecidi API sozlesmesi.
+    Faz 1 (Fail-Closed PII Maskeleme, Rezervasyon/Kesinlestirme/Iade Butce Kontrolu,
+    Kural Tabanli Yonlendirme, En Fazla 3 Denemelik Retry ve request_traces Izlenebilirligi) ve
+    Faz 2 (40/60 Hibrit Yonetisim, SEC_ADMIN / FIN_MGR Rol Delegasyonu, "Ne Olur?" Politika Etki
+    Simulasyonu ve Proaktif Tavsiye Motoru) kapsamlarini birebir destekler.
+servers:
+  - url: https://api.aigate.internal/v1
+    description: Kurumsal Ag Gecidi Ortami
+
+paths:
+  /gateway/completions:
+    post:
+      summary: Kurumsal LLM istegini guvenlik, butce ve yonlendirme kurallariyla isler
+      operationId: createGatewayCompletion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GatewayRequest'
+      responses:
+        '200':
+          description: Basarili islem ve butce kesinlestirme/iade yaniti
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GatewaySuccessResponse'
+        '402':
+          description: Yetersiz departman butcesi (INSUFFICIENT_BUDGET)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Fail-closed PII maskeleme hatasi (PII_MASKING_FAILED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '502':
+          description: Saglayici erisim hatasi - en fazla 3 deneme sonrasi (PROVIDER_UNREACHABLE)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '504':
+          description: Saglayici zaman asimi - en fazla 3 deneme sonrasi (PROVIDER_TIMEOUT)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /policies/simulate:
+    post:
+      summary: Politika degisikligi oncesi "Ne Olur?" etki simulasyonu calistirir
+      operationId: simulatePolicyChange
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PolicySimulationRequest'
+      responses:
+        '200':
+          description: Gecmis request_traces verilerine dayali etki onizlemesi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PolicySimulationResponse'
+        '403':
+          description: "%40 sabit guvenlik/finans cekirdegini bozan veya yetkisiz politika degisikligi engellendi"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /advisory/recommendations:
+    get:
+      summary: Proaktif tavsiye motorunun urettigi optimizasyon onerilerini listeler
+      operationId: listAdvisoryRecommendations
+      parameters:
+        - name: department_id
+          in: query
+          required: false
+          schema:
+            type: string
+            example: DEPT-IK-01
+      responses:
+        '200':
+          description: Tavsiye motoru onerileri (PENDING / APPLIED / DISMISSED)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AdvisoryRecommendation'
+
+components:
+  schemas:
+    GatewayRequest:
+      type: object
+      required:
+        - request_id
+        - department_id
+        - user_id
+        - use_case
+        - prompt
+        - max_tokens
+      properties:
+        request_id:
+          type: string
+          example: req-20261210-001
+        department_id:
+          type: string
+          example: DEPT-IK-01
+        user_id:
+          type: string
+          example: USR-1042
+        use_case:
+          type: string
+          example: document_summary
+        prompt:
+          type: string
+          example: "Musteri Ahmet Yilmaz (Tel: 0555 123 45 67) ile yapilan gorusme notunu ozetle."
+        max_tokens:
+          type: integer
+          example: 500
+
+    GatewaySuccessResponse:
+      type: object
+      required:
+        - request_id
+        - status
+        - department_id
+        - user_id
+        - model_used
+        - pii_masked
+        - output
+        - usage
+        - latency_ms
+      properties:
+        request_id:
+          type: string
+          example: req-20261210-001
+        status:
+          type: string
+          enum:
+            - success
+          example: success
+        department_id:
+          type: string
+          example: DEPT-IK-01
+        user_id:
+          type: string
+          example: USR-1042
+        model_used:
+          type: string
+          example: gpt-4o-mini
+        pii_masked:
+          type: boolean
+          example: true
+        output:
+          type: string
+          example: "Gorusme notunun ozeti: Musteri ile yapilan gorusmede talep ve sonraki adimlar netlestirilmistir."
+        usage:
+          type: object
+          required:
+            - prompt_tokens
+            - completion_tokens
+            - total_tokens
+            - estimated_cost
+            - settled_cost
+            - refunded_amount
+          properties:
+            prompt_tokens:
+              type: integer
+              example: 38
+            completion_tokens:
+              type: integer
+              example: 22
+            total_tokens:
+              type: integer
+              example: 60
+            estimated_cost:
+              type: number
+              format: float
+              example: 15.00
+            settled_cost:
+              type: number
+              format: float
+              example: 12.40
+            refunded_amount:
+              type: number
+              format: float
+              example: 2.60
+        latency_ms:
+          type: integer
+          example: 640
+
+    ErrorDetail:
+      type: object
+      required:
+        - code
+        - message
+        - retryable
+        - details
+      properties:
+        code:
+          type: string
+          enum:
+            - INSUFFICIENT_BUDGET
+            - PII_MASKING_FAILED
+            - PROVIDER_UNREACHABLE
+            - PROVIDER_TIMEOUT
+          example: PROVIDER_TIMEOUT
+        message:
+          type: string
+          example: "Hedef LLM saglayicisindan belirlenen sure icinde yanit alinamadi; butce rezervasyonu serbest birakildi."
+        retryable:
+          type: boolean
+          example: true
+        details:
+          type: object
+          additionalProperties: true
+          example:
+            department_id: DEPT-IK-01
+            provider: openai
+            model: gpt-4o-mini
+            timeout_ms: 10000
+            attempts_made: 3
+            budget_reservation_released: true
+            released_amount: 15.00
+
+    ErrorResponse:
+      type: object
+      required:
+        - request_id
+        - status
+        - error
+        - latency_ms
+      properties:
+        request_id:
+          type: string
+          example: req-20261210-005
+        status:
+          type: string
+          enum:
+            - error
+          example: error
+        error:
+          $ref: '#/components/schemas/ErrorDetail'
+        latency_ms:
+          type: integer
+          example: 30180
+
+    PolicySimulationRequest:
+      type: object
+      required:
+        - department_id
+        - role_actor
+        - target_use_case
+        - target_model
+      properties:
+        department_id:
+          type: string
+          example: DEPT-IK-01
+        role_actor:
+          type: string
+          enum:
+            - SEC_ADMIN
+            - FIN_MGR
+          example: FIN_MGR
+        target_use_case:
+          type: string
+          example: document_summary
+        target_model:
+          type: string
+          example: gpt-4o
+
+    ProposedPolicyChange:
+      type: object
+      required:
+        - use_case
+        - from_model
+        - to_model
+      properties:
+        use_case:
+          type: string
+          example: document_summary
+        from_model:
+          type: string
+          example: gpt-4o-mini
+        to_model:
+          type: string
+          example: gpt-4o
+
+    PolicyImpactPreview:
+      type: object
+      required:
+        - estimated_monthly_cost_change_pct
+        - estimated_budget_exhaustion_day
+        - estimated_avg_latency_ms
+        - hard_guardrails_intact
+        - advisory_note
+      properties:
+        estimated_monthly_cost_change_pct:
+          type: number
+          format: float
+          example: 35.0
+        estimated_budget_exhaustion_day:
+          type: integer
+          example: 18
+        estimated_avg_latency_ms:
+          type: integer
+          example: 1820
+        hard_guardrails_intact:
+          type: boolean
+          example: true
+        advisory_note:
+          type: string
+          example: "Secilen model gecisi yanit kalitesini artirabilir ancak aylik maliyeti %35 yukseltir ve ortalama gecikmeyi 1,8 saniye bandina tasir."
+
+    PolicySimulationResponse:
+      type: object
+      required:
+        - simulation_id
+        - department_id
+        - role_actor
+        - proposed_change
+        - impact_preview
+        - requires_explicit_confirmation
+      properties:
+        simulation_id:
+          type: string
+          example: sim-20261210-001
+        department_id:
+          type: string
+          example: DEPT-IK-01
+        role_actor:
+          type: string
+          enum:
+            - SEC_ADMIN
+            - FIN_MGR
+          example: FIN_MGR
+        proposed_change:
+          $ref: '#/components/schemas/ProposedPolicyChange'
+        impact_preview:
+          $ref: '#/components/schemas/PolicyImpactPreview'
+        requires_explicit_confirmation:
+          type: boolean
+          example: true
+
+    AdvisoryProjectedImpact:
+      type: object
+      required:
+        - monthly_savings_pct
+        - latency_improvement_ms
+        - hard_guardrails_affected
+      properties:
+        monthly_savings_pct:
+          type: number
+          format: float
+          example: 42.0
+        latency_improvement_ms:
+          type: integer
+          example: 1150
+        hard_guardrails_affected:
+          type: boolean
+          example: false
+
+    AdvisoryRecommendation:
+      type: object
+      required:
+        - recommendation_id
+        - department_id
+        - category
+        - target_role
+        - projected_savings_pct
+        - observation
+        - recommendation_summary
+        - projected_impact
+        - one_click_action_available
+        - status
+      properties:
+        recommendation_id:
+          type: string
+          example: adv-20261210-001
+        department_id:
+          type: string
+          example: DEPT-IK-01
+        category:
+          type: string
+          example: COST_AND_MODEL_OPTIMIZATION
+        target_role:
+          type: string
+          enum:
+            - SEC_ADMIN
+            - FIN_MGR
+          example: FIN_MGR
+        projected_savings_pct:
+          type: number
+          format: float
+          example: 42.0
+        observation:
+          type: string
+          example: "Son 30 gunde document_summary kullanim senaryosunda ortalama prompt uzunlugu 420 token olup dusuk karmasiklikta kalmistir."
+        recommendation_summary:
+          type: string
+          example: "Ozetleme isteklerini gpt-4o yerine gpt-4o-mini modeline yonlendirerek kalite kaybi olmadan aylik maliyetinizi %42.0 azaltabilirsiniz."
+        projected_impact:
+          $ref: '#/components/schemas/AdvisoryProjectedImpact'
+        one_click_action_available:
+          type: boolean
+          example: true
+        status:
+          type: string
+          enum:
+            - PENDING
+            - APPLIED
+            - DISMISSED
+          example: PENDING

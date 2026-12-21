@@ -1,0 +1,64 @@
+<mxfile host="Electron">
+  <diagram name="Sayfa-1" id="EBdDD6zRJHoA6N_5BpCN">
+    <mxGraphModel dx="910" dy="704" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_f2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontStyle=1;fontColor=#1E293B;" value="AIGate — Faz 2 Kurumsal Yönetişim, Etki Simülasyonu ve Tavsiye Akışı" vertex="1">
+          <mxGeometry height="30" width="840" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_step_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#1E3A8A;" value="1. Yönetici Politika Değişikliği veya Şablon Seçimi Başlatır&#xa;(Rol Kontrolü: SEC_ADMIN / FIN_MGR)" vertex="1">
+          <mxGeometry height="56" width="420" x="210" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_dec_core" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#78350F;" value="%40 Değiştirilemez Çekirdeği&#xa;Bozuyor mu? (hard_guardrails_locked = 1)&#xa;(Fail-Closed PII / Atomik Bütçe / Ham Prompt Yasağı)" vertex="1">
+          <mxGeometry height="120" width="370" x="235" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_err_core" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontSize=11;fontColor=#7F1D1D;" value="Değişiklik Engellenir (403 / Kural İhlali)&#xa;%40 Sabit Güvenlik/Finans Çekirdeği Devre Dışı Bırakılamaz" vertex="1">
+          <mxGeometry height="64" width="420" x="720" y="183" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_step_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=2;fontSize=11;fontColor=#0C4A6E;" value="2. &quot;Ne Olur?&quot; Etki Simülasyonu Çalıştırılır (POST /v1/policies/simulate)&#xa;Son 30 Gün request_traces &amp; Bütçe Analizi: Maliyet, Tükenme Günü, Gecikme" vertex="1">
+          <mxGeometry height="60" width="440" x="200" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_step_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;strokeWidth=2;fontSize=11;fontColor=#581C87;" value="3. Etki Kartı Gösterilir (requires_explicit_confirmation: true)&#xa;Örn: Aylık Maliyet +%35.0, Tahmini Tükenme: 18. Gün, Ort. Gecikme: 1820 ms" vertex="1">
+          <mxGeometry height="60" width="440" x="200" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_dec_approve" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#78350F;" value="Yönetici Etkiyi Görerek&#xa;Onaylıyor mu?" vertex="1">
+          <mxGeometry height="100" width="260" x="290" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_cancel" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=2;fontSize=11;fontColor=#0F172A;" value="Politika Değişikliği İptal Edilir&#xa;Mevcut Politika Versiyonu Korunur" vertex="1">
+          <mxGeometry height="64" width="380" x="720" y="523" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_step_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#14532D;" value="4. Esnek Politika Aktif Hale Getirilir (%60 Alan)&#xa;policy_versions Kaydı Oluşturulur &amp; policies.active_version_id Güncellenir" vertex="1">
+          <mxGeometry height="60" width="440" x="200" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_step_5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0E7FF;strokeColor=#4F46E5;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#312E81;" value="5. Proaktif Tavsiye Motoru (GET /v1/advisory/recommendations)&#xa;advisory_recommendations (PENDING): Model Optimizasyonu, Kota Dengeleme, %80 Uyarı" vertex="1">
+          <mxGeometry height="60" width="480" x="180" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_1_d1" edge="1" parent="1" source="f2_step_1" style="endArrow=block;endFill=1;html=1;strokeColor=#334155;strokeWidth=2;" target="f2_dec_core" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_d1_yes" edge="1" parent="1" source="f2_dec_core" style="endArrow=block;endFill=1;html=1;strokeColor=#DC2626;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" target="f2_err_core" value="Evet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_d1_no" edge="1" parent="1" source="f2_dec_core" style="endArrow=block;endFill=1;html=1;strokeColor=#16A34A;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#15803D;labelBackgroundColor=#FFFFFF;" target="f2_step_2" value="Hayır">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_2_3" edge="1" parent="1" source="f2_step_2" style="endArrow=block;endFill=1;html=1;strokeColor=#334155;strokeWidth=2;" target="f2_step_3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_3_d2" edge="1" parent="1" source="f2_step_3" style="endArrow=block;endFill=1;html=1;strokeColor=#334155;strokeWidth=2;" target="f2_dec_approve" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_d2_no" edge="1" parent="1" source="f2_dec_approve" style="endArrow=block;endFill=1;html=1;strokeColor=#475569;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" target="f2_cancel" value="Hayır">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_d2_yes" edge="1" parent="1" source="f2_dec_approve" style="endArrow=block;endFill=1;html=1;strokeColor=#16A34A;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#15803D;labelBackgroundColor=#FFFFFF;" target="f2_step_4" value="Evet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_4_5" edge="1" parent="1" source="f2_step_4" style="endArrow=block;endFill=1;html=1;strokeColor=#334155;strokeWidth=2;" target="f2_step_5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

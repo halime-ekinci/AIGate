@@ -1,0 +1,18 @@
+{
+  "simulation_id": "sim-20261210-001",
+  "department_id": "DEPT-IK-01",
+  "role_actor": "FIN_MGR",
+  "proposed_change": {
+    "use_case": "document_summary",
+    "from_model": "gpt-4o-mini",
+    "to_model": "gpt-4o"
+  },
+  "impact_preview": {
+    "estimated_monthly_cost_change_pct": 35.0,
+    "estimated_budget_exhaustion_day": 18,
+    "estimated_avg_latency_ms": 1820,
+    "hard_guardrails_intact": true,
+    "advisory_note": "Seçilen model geçişi yanıt kalitesini artırabilir ancak aylık maliyeti %35 yükseltir ve ortalama gecikmeyi 1,8 saniye bandına taşır."
+  },
+  "requires_explicit_confirmation": true
+}

@@ -1,0 +1,142 @@
+<mxfile host="Electron">
+  <diagram name="Sayfa-1" id="UI1JStC0fn3GAe-nvYPP">
+    <mxGraphModel dx="2068" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_flow" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontStyle=1;fontColor=#1E293B;" value="AIGate — Faz 1 Uçtan Uca Süreç ve Karar Akış Diyagramı (Teknik İş Analizi)" vertex="1">
+          <mxGeometry height="30" width="840" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="step_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#1E3A8A;" value="1. İstemci İsteği Alınır &amp; request_id Doğrulanır&#xa;(department_id, user_id, use_case, prompt, max_tokens)" vertex="1">
+          <mxGeometry height="54" width="320" x="260" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="step_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=2;fontSize=11;fontColor=#0C4A6E;" value="2. PII Tarama ve Maskeleme (Fail-Closed)&#xa;Hassas veriler maskelenir; maskeli prompt hazırlanır" vertex="1">
+          <mxGeometry height="54" width="320" x="260" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_pii" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#78350F;" value="PII Maskeleme&#xa;Başarılı mı?" vertex="1">
+          <mxGeometry height="84" width="170" x="335" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="err_pii" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontSize=11;fontColor=#7F1D1D;" value="Hata Yanıtı (422): PII_MASKING_FAILED&#xa;İstek bloklanır, rezervasyon açılmaz, dış çağrı yapılmaz" vertex="1">
+          <mxGeometry height="54" width="310" x="630" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="step_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=2;fontSize=11;fontColor=#0C4A6E;" value="3. Kullanılabilir Bütçe Kontrolü&#xa;Tahmini maliyet ile anlık available_budget karşılaştırılır" vertex="1">
+          <mxGeometry height="54" width="320" x="260" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_budget" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#78350F;" value="Kullanılabilir Bütçe&#xa;Yeterli mi?" vertex="1">
+          <mxGeometry height="84" width="170" x="335" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="err_budget" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontSize=11;fontColor=#7F1D1D;" value="Hata Yanıtı (402): INSUFFICIENT_BUDGET&#xa;Rezervasyon açılmadan reddedilir (Örn: 10.00 &lt; 15.00)" vertex="1">
+          <mxGeometry height="54" width="310" x="630" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="step_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=2;fontSize=11;fontColor=#0C4A6E;" value="4. Bütçe Rezerve Et (RESERVED) &amp; Kural Tabanlı Yönlendir&#xa;Tahmini tutar rezerve edilir; kurala göre hedef model seçilir" vertex="1">
+          <mxGeometry height="54" width="340" x="250" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="step_5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;strokeWidth=2;fontSize=11;fontColor=#581C87;" value="5. Dış LLM Sağlayıcı Çağrısı&#xa;Maskelenmiş prompt gönderilir (attempt_count artırılır)" vertex="1">
+          <mxGeometry height="54" width="320" x="260" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_llm_ok" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#78350F;" value="Dış Çağrı Başarılı ve&#xa;Zaman Aşımısız mı?" vertex="1">
+          <mxGeometry height="86" width="180" x="330" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_retry" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#78350F;" value="Deneme Sayısı&#xa;&lt;= 3 mü?" vertex="1">
+          <mxGeometry height="86" width="160" x="585" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="step_6a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=2;fontSize=11;fontColor=#7C2D12;" value="6A. Bütçe Rezervasyonunu Serbest Bırak (status: RELEASED)&#xa;budget_reservation_released = true olarak güncellenir" vertex="1">
+          <mxGeometry height="54" width="330" x="830" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="err_provider" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontSize=11;fontColor=#7F1D1D;" value="Hata Yanıtı (502/504): PROVIDER_UNREACHABLE / PROVIDER_TIMEOUT&#xa;3 deneme sonunda standart hata zarfı üretilir" vertex="1">
+          <mxGeometry height="54" width="330" x="830" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="step_6b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontSize=11;fontColor=#14532D;" value="6B. Bütçe Kesinleştirme (status: SETTLED)&#xa;Gerçek token maliyeti düşülür, rezervasyon farkı iade edilir" vertex="1">
+          <mxGeometry height="54" width="330" x="255" y="805" as="geometry" />
+        </mxCell>
+        <mxCell id="step_7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#14532D;" value="7. Standart Başarılı Yanıt Dönüşü (200)&#xa;status: &quot;success&quot;, usage, latency_ms ve request_id iletilir" vertex="1">
+          <mxGeometry height="54" width="330" x="255" y="885" as="geometry" />
+        </mxCell>
+        <mxCell id="step_8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#0F172A;" value="8. Merkezi İzlenebilirlik ve Kayıt (request_traces)&#xa;Tüm adımlar, maliyet, hata kodu ve süre request_id ile kaydedilir (Ham prompt loglanmaz)" vertex="1">
+          <mxGeometry height="58" width="380" x="230" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1_2" edge="1" parent="1" source="step_1" style="endArrow=block;endFill=1;html=1;strokeColor=#334155;strokeWidth=2;" target="step_2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2_d1" edge="1" parent="1" source="step_2" style="endArrow=block;endFill=1;html=1;strokeColor=#334155;strokeWidth=2;" target="dec_pii" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d1_yes" edge="1" parent="1" source="dec_pii" style="endArrow=block;endFill=1;html=1;strokeColor=#16A34A;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#15803D;labelBackgroundColor=#FFFFFF;" target="step_3" value="Evet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d1_no" edge="1" parent="1" source="dec_pii" style="endArrow=block;endFill=1;html=1;strokeColor=#DC2626;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" target="err_pii" value="Hayır">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3_d2" edge="1" parent="1" source="step_3" style="endArrow=block;endFill=1;html=1;strokeColor=#334155;strokeWidth=2;" target="dec_budget" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d2_yes" edge="1" parent="1" source="dec_budget" style="endArrow=block;endFill=1;html=1;strokeColor=#16A34A;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#15803D;labelBackgroundColor=#FFFFFF;" target="step_4" value="Evet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d2_no" edge="1" parent="1" source="dec_budget" style="endArrow=block;endFill=1;html=1;strokeColor=#DC2626;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" target="err_budget" value="Hayır">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4_5" edge="1" parent="1" source="step_4" style="endArrow=block;endFill=1;html=1;strokeColor=#334155;strokeWidth=2;" target="step_5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_5_d3" edge="1" parent="1" source="step_5" style="endArrow=block;endFill=1;html=1;strokeColor=#334155;strokeWidth=2;" target="dec_llm_ok" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d3_yes" edge="1" parent="1" source="dec_llm_ok" style="endArrow=block;endFill=1;html=1;strokeColor=#16A34A;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#15803D;labelBackgroundColor=#FFFFFF;" target="step_6b" value="Evet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d3_no" edge="1" parent="1" source="dec_llm_ok" style="endArrow=block;endFill=1;html=1;strokeColor=#D97706;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#B45309;labelBackgroundColor=#FFFFFF;" target="dec_retry" value="Hayır">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_retry_yes" edge="1" parent="1" source="dec_retry" style="endArrow=block;endFill=1;dashed=1;html=1;strokeColor=#7C3AED;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#6D28D9;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;rounded=0;" target="step_5" value="Evet (Yeniden Dene)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="665" y="632" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_retry_no" edge="1" parent="1" source="dec_retry" style="endArrow=block;endFill=1;html=1;strokeColor=#DC2626;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;rounded=0;" target="step_6a" value="Hayır (3 Deneme Doldu)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="785" y="728" />
+              <mxPoint x="785" y="682" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_6a_err3" edge="1" parent="1" source="step_6a" style="endArrow=block;endFill=1;html=1;strokeColor=#DC2626;strokeWidth=2;" target="err_provider" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_6b_7" edge="1" parent="1" source="step_6b" style="endArrow=block;endFill=1;html=1;strokeColor=#16A34A;strokeWidth=2;" target="step_7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_7_8" edge="1" parent="1" source="step_7" style="endArrow=block;endFill=1;html=1;strokeColor=#334155;strokeWidth=2;" target="step_8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_err1_8" edge="1" parent="1" source="err_pii" style="endArrow=block;endFill=1;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;rounded=0;" target="step_8" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1220" y="267" />
+              <mxPoint x="1220" y="999" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_err2_8" edge="1" parent="1" source="err_budget" style="endArrow=block;endFill=1;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;rounded=0;" target="step_8" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="457" />
+              <mxPoint x="1200" y="999" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_err3_8" edge="1" parent="1" source="err_provider" style="endArrow=block;endFill=1;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;rounded=0;" target="step_8" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1180" y="767" />
+              <mxPoint x="1180" y="999" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

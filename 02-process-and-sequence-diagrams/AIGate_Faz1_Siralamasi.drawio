@@ -1,0 +1,148 @@
+<mxfile host="Electron">
+  <diagram name="Sayfa-1" id="W_gtBGmIdMRzfVmJYRBg">
+    <mxGraphModel dx="1631" dy="978" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_seq" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontStyle=1;fontColor=#1E293B;" value="AIGate — Faz 1 Bileşenler Arası Sıralama Diyagramı (Sequence)" vertex="1">
+          <mxGeometry height="30" width="800" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_client" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1E3A8A;" value="İstemci" vertex="1">
+          <mxGeometry height="44" width="140" x="40" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="life_client" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.5;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="110" y="114" as="sourcePoint" />
+            <mxPoint x="110" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hdr_gateway" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#0C4A6E;" value="AIGate" vertex="1">
+          <mxGeometry height="44" width="140" x="250" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="life_gateway" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.5;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="320" y="114" as="sourcePoint" />
+            <mxPoint x="320" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hdr_pii" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#78350F;" value="PII Servisi" vertex="1">
+          <mxGeometry height="44" width="140" x="460" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="life_pii" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.5;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="530" y="114" as="sourcePoint" />
+            <mxPoint x="530" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hdr_budget" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#14532D;" value="Bütçe / Rezerv" vertex="1">
+          <mxGeometry height="44" width="150" x="670" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="life_budget" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.5;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="745" y="114" as="sourcePoint" />
+            <mxPoint x="745" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hdr_router" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0E7FF;strokeColor=#4F46E5;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#312E81;" value="Kural Yönlendirici" vertex="1">
+          <mxGeometry height="44" width="150" x="890" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="life_router" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.5;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="965" y="114" as="sourcePoint" />
+            <mxPoint x="965" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hdr_llm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#581C87;" value="Dış LLM" vertex="1">
+          <mxGeometry height="44" width="140" x="1110" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="life_llm" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.5;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1180" y="114" as="sourcePoint" />
+            <mxPoint x="1180" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hdr_traces" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#0F172A;" value="request_traces" vertex="1">
+          <mxGeometry height="44" width="160" x="1320" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="life_traces" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.5;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1400" y="114" as="sourcePoint" />
+            <mxPoint x="1400" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_1" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeColor=#2563EB;strokeWidth=2;fontSize=11;fontColor=#1E293B;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="1. İstek Gönder (request_id, department_id, user_id, use_case, prompt, max_tokens)">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="110" y="160" as="sourcePoint" />
+            <mxPoint x="320" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_2" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeColor=#D97706;strokeWidth=2;fontSize=11;fontColor=#1E293B;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="2. PII Tara &amp; Maskele (Fail-Closed)">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="320" y="215" as="sourcePoint" />
+            <mxPoint x="530" y="215" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_3" edge="1" parent="1" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#D97706;strokeWidth=2;fontSize=11;fontColor=#1E293B;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="3. Maskeli Prompt (Hata: PII_MASKING_FAILED → İz Yaz &amp; 422 Dön)">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="530" y="275" as="sourcePoint" />
+            <mxPoint x="320" y="275" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_4" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeColor=#16A34A;strokeWidth=2;fontSize=11;fontColor=#1E293B;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="4. Bütçe Kontrol &amp; Rezerve Et (RESERVED)">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="320" y="345" as="sourcePoint" />
+            <mxPoint x="745" y="345" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_5" edge="1" parent="1" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#16A34A;strokeWidth=2;fontSize=11;fontColor=#1E293B;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="5. Rezervasyon Onayı (veya INSUFFICIENT_BUDGET → İz Yaz &amp; 402 Dön)">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="745" y="405" as="sourcePoint" />
+            <mxPoint x="320" y="405" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_6" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeColor=#4F46E5;strokeWidth=2;fontSize=11;fontColor=#1E293B;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="6. Kurala Göre Hedef Model Seç">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="320" y="475" as="sourcePoint" />
+            <mxPoint x="965" y="475" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_7" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeColor=#9333EA;strokeWidth=2;fontSize=11;fontColor=#1E293B;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="7. Maskeli Prompt Gönder (Max 3 Deneme)">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="320" y="545" as="sourcePoint" />
+            <mxPoint x="1180" y="545" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_8" edge="1" parent="1" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#9333EA;strokeWidth=2;fontSize=11;fontColor=#1E293B;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="8. Yanıt / PROVIDER_TIMEOUT / PROVIDER_UNREACHABLE">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1180" y="610" as="sourcePoint" />
+            <mxPoint x="320" y="610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_9" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeColor=#16A34A;strokeWidth=2;fontSize=11;fontColor=#1E293B;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="9. Bütçe Kesinleştir (SETTLED &amp; İade) veya Serbest Bırak (RELEASED)">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="320" y="685" as="sourcePoint" />
+            <mxPoint x="745" y="685" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_9b" edge="1" parent="1" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#16A34A;strokeWidth=2;fontSize=11;fontColor=#1E293B;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="9b. Bütçe İşlem Onayı">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="745" y="735" as="sourcePoint" />
+            <mxPoint x="320" y="735" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_10" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeColor=#334155;strokeWidth=2;fontSize=11;fontColor=#1E293B;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="10. İz Kaydı Yaz (request_id, attempt_count, latency_ms, status; Ham Prompt Yok)">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="320" y="810" as="sourcePoint" />
+            <mxPoint x="1400" y="810" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_11" edge="1" parent="1" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#2563EB;strokeWidth=2;fontSize=11;fontColor=#1E293B;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="11. Standart Başarılı (200) veya Hata Yanıt Zarfı (402/422/502/504)">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="320" y="895" as="sourcePoint" />
+            <mxPoint x="110" y="895" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
